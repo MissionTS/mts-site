@@ -34,7 +34,7 @@ const resourceSlugs = [
   "90-day-plan", "backed-up-or-synced", "break-fix-vs-managed", "business-email-compromise",
   "co-managed-it", "cyber-insurance-questionnaires", "cyber-insurance-small-business", "dark-web-monitoring", "edr-and-mdr",
   "first-hour-ransomware", "howard-county-internet", "indiana-breach-notification", "indiana-tech-grants",
-  "intune-business", "it-onboarding-transition", "it-support-carmel", 
+  "intune-business", "it-onboarding-transition", "it-provider-response-and-resolution-time", "it-support-carmel", 
   "it-support-lafayette", "it-support-logansport", "it-support-noblesville", "it-support-peru",
   "it-support-tipton", "it-support-westfield", "managed-it-contract", "managed-it-cost-per-user",
   "mfa-app-text-key", "microsoft-365-setup", "more-than-helpdesk", "msp-vs-internal-it", "network-closet",

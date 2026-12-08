@@ -44,6 +44,7 @@ const guides = [
 ];
 
 const lookingForItGuides = [
+  { slug: "it-provider-response-and-resolution-time", title: "How Quickly Should Your IT Provider Respond and Resolve Problems?", text: "Understand response versus resolution time, service objectives, and the questions to ask a provider.", time: "6 min read" },
   { slug: "managed-it-cost-per-user", title: "What Does Managed IT Actually Cost Per User Per Month?", text: "Understand the factors behind MSP pricing and how to compare proposals fairly.", time: "7 min read" },
   { slug: "break-fix-vs-managed", title: "Break-Fix vs. Managed Services: The Real Math", text: "See the full cost of reactive support, downtime, risk, and predictable service.", time: "6 min read" },
   { slug: "managed-it-contract", title: "What's Included in a Managed IT Contract?", text: "A plain-language look at what is commonly included, and what usually is not.", time: "8 min read" },
