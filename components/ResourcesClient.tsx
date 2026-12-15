@@ -45,6 +45,8 @@ const guides = [
 ];
 
 const lookingForItGuides = [
+  { slug: "managed-it-small-manufacturers", title: "How to Choose Managed IT Services for Small Manufacturers", text: "Compare support, software updates, service scope, and technology planning around the realities of production.", time: "9 min read" },
+  { slug: "managed-it-services-law-firms", title: "Best Managed IT for Small Law Offices Compared", text: "Compare support models by security, response, data protection, cloud support, and the responsibilities included in the agreement.", time: "8 min read" },
   { slug: "it-provider-response-and-resolution-time", title: "How Quickly Should Your IT Provider Respond and Resolve Problems?", text: "Understand response versus resolution time, service objectives, and the questions to ask a provider.", time: "6 min read" },
   { slug: "managed-it-cost-per-user", title: "What Does Managed IT Actually Cost Per User Per Month?", text: "Understand the factors behind MSP pricing and how to compare proposals fairly.", time: "7 min read" },
   { slug: "break-fix-vs-managed", title: "Break-Fix vs. Managed Services: The Real Math", text: "See the full cost of reactive support, downtime, risk, and predictable service.", time: "6 min read" },

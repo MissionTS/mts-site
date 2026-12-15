@@ -37,6 +37,7 @@ const resourceSlugs = [
   "intune-business", "it-onboarding-transition", "it-provider-response-and-resolution-time", "it-support-carmel", 
   "it-support-lafayette", "it-support-logansport", "it-support-noblesville", "it-support-peru",
   "it-support-tipton", "it-support-westfield", "managed-it-contract", "managed-it-cost-per-user",
+  "managed-it-services-law-firms", "managed-it-small-manufacturers",
   "mfa-app-text-key", "microsoft-365-setup", "more-than-helpdesk", "msp-vs-internal-it", "network-closet",
   "outgrown-computer-guy", "passkeys", "password-managers-small-teams", "physical-security",
   "physical-security-cybersecurity", "proactive-it", "questions-for-an-msp", "security-awareness-training",
