@@ -7,8 +7,12 @@ import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { KnowledgeArticle } from "@/components/KnowledgeArticle";
+import { LawOfficeManagedITArticle } from "@/components/LawOfficeManagedITArticle";
+import { ManufacturingManagedITArticle } from "@/components/ManufacturingManagedITArticle";
 
 const checklists: Record<string, { category: string; title: string; intro: string; items: string[]; publishedAt?: string; modifiedAt?: string }> = {
+  "managed-it-services-law-firms": { category: "Managed IT", title: "Best Managed IT for Small Law Offices Compared", intro: "Compare managed IT services for law firms by security, response, data protection, cloud support, and service scope to find the right fit for a small practice.", items: ["Compare break-fix, managed, co-managed, and specialist-supported models.", "Review security ownership, including accounts, devices, backups, and incident preparation.", "Define response targets, escalation, and staff updates in writing.", "Clarify how the provider works with legal software vendors and outside advisors.", "Compare agreement scope, project costs, and transition assistance."] },
+  "managed-it-small-manufacturers": { category: "Managed IT", title: "How to Choose Managed IT Services for Small Manufacturers", intro: "A practical guide to choosing managed IT services for small businesses, with clear advice on support coverage, software updates, and security around production.", items: ["Map the business and production systems your team depends on.", "Get support hours and response targets in writing.", "Understand how software updates are tested and coordinated.", "Confirm the contract scope, exclusions, and vendor responsibilities.", "Ask how technology planning fits your operations and budget."] },
   "it-provider-response-and-resolution-time": { category: "Managed IT", title: "How Quickly Should Your IT Provider Respond and Resolve Problems?", intro: "Understand response versus resolution time, what to ask an IT provider, and how Mission’s less-than-10-minute response target and one-hour resolution SLO work.", items: ["Confirm whether response means acknowledgment, triage, or active troubleshooting.", "Ask which priority levels and coverage hours the service objectives apply to.", "Find out how the resolution clock starts and what counts as resolved.", "Clarify how vendor delays, onsite work, and customer approvals affect timing.", "Agree how often the provider will update you while an issue is open.", "Review response and resolution trends separately during service reviews."] },
 
   "physical-security-cybersecurity": { category: "Cybersecurity", title: "Why Physical Security Is Part of Cybersecurity", intro: "A stolen badge, unlocked closet, or exposed camera can create the same kind of access problem as a compromised password. Strong security connects the physical and digital layers.", items: ["Inventory doors, server rooms, network closets, workstations, and other sensitive areas.", "Review who can enter each space and remove access that no longer matches a person’s role.", "Protect cameras, access controllers, switches, and other security devices with strong accounts and updates.", "Connect physical events with digital incident response so teams know when to preserve footage and logs.", "Train staff to report tailgating, lost badges, unattended devices, and suspicious activity.", "Review physical and cybersecurity controls together during quarterly risk planning."] },
@@ -60,10 +64,13 @@ const articleModifiedDates: Record<string, string> = {
 };
 const localResourceLastModified = "2026-09-22";
 const articleSourceDate = (slug: string, guide: { category: string }) => {
-  const published = slug === "cyber-insurance-small-business" ? "2026-10-27" : "2026-08-28";
-  const modified = slug === "cyber-insurance-small-business"
-    ? "2026-10-27"
-    : articleModifiedDates[slug] ?? (guide.category === "Local resources" ? localResourceLastModified : published);
+  const newArticle = slug === "managed-it-services-law-firms" || slug === "managed-it-small-manufacturers";
+  const published = newArticle ? "2026-12-14" : slug === "cyber-insurance-small-business" ? "2026-10-27" : "2026-08-28";
+  const modified = newArticle
+    ? "2026-12-14"
+    : slug === "cyber-insurance-small-business"
+      ? "2026-10-27"
+      : articleModifiedDates[slug] ?? (guide.category === "Local resources" ? localResourceLastModified : published);
   return { published, modified };
 };
 
@@ -104,7 +111,18 @@ checklists["cyber-insurance-small-business"] = {
 };
 
 export function generateStaticParams() { return Object.keys(checklists).map((slug) => ({ slug })); }
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata { const guide = checklists[params.slug]; return withSeoMetadata({ title: guide ? `${guide.title} | Mission Knowledge Hub` : "Mission Knowledge Hub", description: guide?.intro ?? "Technology and cybersecurity resources for Indiana businesses." }, `/resources/${params.slug}`); }
+export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+  const guide = checklists[params.slug];
+  const title = params.slug === "managed-it-services-law-firms"
+    ? "Managed IT for Small Law Offices"
+    : params.slug === "managed-it-small-manufacturers"
+      ? "Managed IT for Small Manufacturers"
+      : guide ? guide.title : "Mission Knowledge Hub";
+  return withSeoMetadata({
+    title: guide ? `${title} | Mission` : title,
+    description: guide?.intro ?? "Technology and cybersecurity resources for Indiana businesses.",
+  }, `/resources/${params.slug}`);
+}
 
 export default function ChecklistPage({ params }: { params: { slug: string } }) {
   const guide = checklists[params.slug];
@@ -123,7 +141,7 @@ export default function ChecklistPage({ params }: { params: { slug: string } }) 
         </div>
       </section>
       <section className="bg-mission-mist py-16 lg:py-24">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8"><KnowledgeArticle slug={params.slug} guide={guide} />{params.slug === "it-support-peru" && <aside className="mt-10 border-t border-slate-200 pt-6"><h2 className="text-xl font-medium text-mission-navy">Need IT support for your Peru business?</h2><p className="mt-3 leading-7 text-slate-600">Explore Mission’s managed IT, cybersecurity and onsite services for Peru and Miami County.</p><Link href="/peru-in" className="mt-4 inline-block font-medium text-mission-navy underline underline-offset-4">View IT services in Peru, Indiana</Link></aside>}</div>
+        <div className="mx-auto max-w-6xl px-6 lg:px-8">{params.slug === "managed-it-services-law-firms" ? <LawOfficeManagedITArticle /> : params.slug === "managed-it-small-manufacturers" ? <ManufacturingManagedITArticle /> : <KnowledgeArticle slug={params.slug} />}{params.slug === "it-support-peru" && <aside className="mt-10 border-t border-slate-200 pt-6"><h2 className="text-xl font-medium text-mission-navy">Need IT support for your Peru business?</h2><p className="mt-3 leading-7 text-slate-600">Explore Mission’s managed IT, cybersecurity and onsite services for Peru and Miami County.</p><Link href="/peru-in" className="mt-4 inline-block font-medium text-mission-navy underline underline-offset-4">View IT services in Peru, Indiana</Link></aside>}</div>
       </section>
       <SiteFooter />
     </main>
