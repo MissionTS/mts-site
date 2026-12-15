@@ -75,7 +75,7 @@ const featuredServices: {
     eyebrow: "Facilities",
     title: "Physical Security",
     text: "Camera systems, access control, viewing, recording, credentials, door schedules, and facility security designed around how your people move.",
-    href: "/structured-cabling-security",
+    href: "/security-camera-systems",
     bullets: ["Camera systems", "Access control", "Site walkthroughs and design"],
   },
 ];
