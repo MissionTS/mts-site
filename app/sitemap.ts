@@ -16,6 +16,7 @@ const coreRoutes = [
   "/mission-connect",
   "/vcio",
   "/structured-cabling-security",
+  "/security-camera-systems",
   "/kokomo-in",
   "/peru-in",
   "/managed-it-central-indiana",
