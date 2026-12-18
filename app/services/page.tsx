@@ -23,8 +23,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 
 export const metadata: Metadata = withSeoMetadata({
-  title: "Services | Mission Technology Solutions",
-  description: "Explore Mission Technology Solutions services including Managed IT, cybersecurity, Microsoft 365, structured cabling, physical security, communications, and strategic IT planning.",
+  title: "Managed IT & Technology Services | Mission Technology Solutions",
+  description: "Explore managed IT, cybersecurity, Microsoft 365, networking, structured cabling, physical security, and IT planning for businesses in Kokomo and Central Indiana.",
 }, "/services");
 
 type Icon = ComponentType<{ className?: string }>;
@@ -107,10 +107,10 @@ const supportingServices = [
 ];
 
 const partnerVisuals = [
-  { title: "WiFi 7 access", image: "/photos/partners/ubiquiti-u7-pro-max-01.png", alt: "Current-generation Ubiquiti U7 Pro Max access point" },
-  { title: "PoE switching", image: "/photos/partners/ubiquiti-pro-max-24-poe-deployment.png", alt: "Current-generation Ubiquiti Pro Max PoE switch deployment" },
-  { title: "Camera security", image: "/photos/partners/verkada-third-gen-bullet.png", alt: "Current-generation Verkada bullet camera" },
-  { title: "Access control", image: "/photos/partners/verkada-access-controller-flexible.jpg", alt: "Current-generation Verkada access control installation" },
+  { title: "WiFi 7 access", image: "/photos/partners/ubiquiti-u7-pro-max-01.png", alt: "Ubiquiti U7 Pro Max Wi-Fi 7 access point" },
+  { title: "PoE switching", image: "/photos/partners/ubiquiti-pro-max-24-poe-deployment.png", alt: "Ubiquiti Pro Max Power over Ethernet network switch" },
+  { title: "Camera security", image: "/photos/partners/verkada-third-gen-bullet.png", alt: "Verkada bullet-style security camera" },
+  { title: "Access control", image: "/photos/partners/verkada-access-controller-flexible.jpg", alt: "Verkada access control controller for a secured door" },
 ];
 
 const missionStack = [
@@ -143,7 +143,7 @@ export default function ServicesPage() {
 
       <section className="services-hero hero-motion relative overflow-hidden bg-mission-ink text-white">
         <div className="absolute inset-0">
-          <Image src="/photos/managed-it-team.jpg" alt="Mission employees working together on business technology" fill priority sizes="100vw" className="object-cover opacity-40" />
+          <Image src="/photos/managed-it-team.jpg" alt="" fill priority sizes="100vw" className="object-cover opacity-40" />
           <div className="absolute inset-0 bg-gradient-to-r from-mission-ink/85 via-mission-ink/70 to-mission-ink/75" />
           <div className="service-glow absolute left-1/2 top-0 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-mission-gold/20 blur-3xl" />
           <div className="service-glow service-glow-delay absolute right-0 top-20 h-[420px] w-[420px] rounded-full bg-mission-navy/50 blur-3xl" />
