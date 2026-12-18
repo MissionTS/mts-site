@@ -3084,7 +3084,48 @@ const additionalBuyingGuideSections: Record<string, Section[]> = {
         "Do not declare transition complete just because endpoint agents are installed. Verify monitoring reaches a responder, administrators can access critical services, backup restoration works, employees know how to get support, and the organization can retrieve its own documentation."
       ]
     }
-  ]
+  ],
+  "getting-started-ai-for-business": {
+    lead: "Getting started with AI for your business does not require a company-wide rollout or a technical team. Begin with one everyday workflow, decide what information is appropriate to use, and keep a person responsible for checking the result. This toolkit guides small businesses from a focused first use case to more advanced, connected AI workflows with clear safeguards and measurable goals.",
+    sections: [
+      { heading: "Start with a business task, not a tool", body: [
+        "List the work your team repeats each week. Good first candidates are tasks with a clear beginning and end, such as drafting a first version of a routine email, summarizing non-sensitive notes, organizing public information, or creating an internal checklist. The goal is to improve a business process, not to use AI simply because it is available.",
+        "Look for work that is frequent, time-consuming, and straightforward for a knowledgeable employee to review. Avoid starting with decisions that affect a person’s rights, safety, finances, or access to services. Keep a human accountable for the outcome."
+      ] },
+      { heading: "Define a small, measurable pilot", body: [
+        "Choose one team and one workflow. Write down who owns the process, how it works today, what a useful improvement would look like, and how long you will test the change. Record a simple baseline, such as time spent, number of revisions, turnaround time, or consistency across completed tasks.",
+        "Set a stopping point and a review date before the pilot begins. A short, contained test makes it easier to learn, limit exposure, and decide whether the idea is worth improving or retiring."
+      ] },
+      { heading: "Set information and review rules first", body: [
+        "Before employees enter business information into an AI service, identify the exact product and account they will use. Review its current terms and settings for data retention, model training, access controls, administrative oversight, and integration permissions. Features and terms differ by provider and plan, so confirm the settings for your own account.",
+        "Create plain-language rules for confidential, customer, employee, financial, health, legal, credential, and other sensitive information. Specify what may be entered, what must be removed or kept out, and where employees can ask questions. If a workflow involves regulated information or contractual obligations, include the appropriate legal, compliance, or security advisor in the decision.",
+        "Treat generated content as a draft. Assign a person to verify facts, calculations, citations, tone, permissions, and suitability before the work is sent, published, or used to make a decision."
+      ] },
+      { heading: "Teach people a repeatable way to work with AI", body: [
+        "A useful instruction describes the task, gives appropriate context, sets boundaries, and explains what a good result should look like. For example, ask an approved tool to turn a non-sensitive process description into a draft checklist, request a clear format, and have the process owner verify every step.",
+        "Save prompts or examples that work well, but do not let a template replace judgment. Show staff how to question an answer, check important claims against trusted sources, remove information they should not share, and report a result that seems inaccurate or inappropriate."
+      ] },
+      { heading: "Review the pilot against agreed outcomes", body: [
+        "At the end of the test, compare the results with the baseline. Consider time saved, accuracy, rework, employee experience, customer impact, and the cost of operating the workflow. Ask the people doing the work whether the change genuinely helps and what additional review it creates.",
+        "Document errors, edge cases, and any information-handling concerns. Continue, revise, or stop based on the evidence. A pilot that reveals a poor fit still provides a useful answer before the business invests in broader integration."
+      ] },
+      { heading: "Advance from individual use to managed workflows", body: [
+        "When a pilot proves useful, standardize its instructions, ownership, approved tools, input boundaries, review steps, and fallback process. Decide who can access it and how a manager will check that it is still producing acceptable results.",
+        "Next, identify whether approved AI features can work with company documents or business systems. Start with a small, permission-limited information set. Preserve existing access rules, confirm that connected data is appropriate for the purpose, and test whether users can see only what they are authorized to see.",
+        "Automate repetitive steps only when the process is already understood and the consequences of an error are manageable. Keep approval points for consequential actions such as sending external communications, changing records, approving payments, or making commitments."
+      ] },
+      { heading: "Build ongoing governance as adoption grows", body: [
+        "As more teams adopt AI, maintain an inventory of approved tools and workflows, assign business and technical owners, and provide training that matches each role. Review permissions, vendor terms, data handling, output quality, and business value when a tool or workflow changes.",
+        "Give employees a clear path to report unexpected behavior, questionable output, or a possible data exposure. Define how the business will pause a workflow, investigate an issue, notify the right people, and restore the previous process if needed.",
+        "Keep the program proportionate to the work. A drafting assistant may need light review, while an AI workflow connected to sensitive records or business operations needs stronger access controls, testing, approvals, and monitoring."
+      ] },
+      { heading: "A practical AI adoption progression", body: [
+        "Start with guided individual tasks. Move to repeatable team workflows after you have established appropriate tools and review expectations. Consider approved knowledge sources and system integrations once access and information handling are understood. Explore automation only after the process is stable, measurable, and equipped with a human approval or fallback where the impact warrants it.",
+        "At each stage, ask the same questions. What business outcome should improve? What information does the workflow use? Who owns and reviews it? How will we notice errors? What evidence would justify expanding or stopping?"
+      ] }
+    ],
+    takeaway: "The strongest AI starting point is a useful business workflow with clear ownership, sensible data boundaries, human review, and a result you can measure. Build outward only as the team gains evidence and confidence."
+  }
 };
 for (const [slug, sections] of Object.entries(additionalBuyingGuideSections)) articles[slug]?.sections.push(...sections);
 
