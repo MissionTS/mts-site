@@ -114,11 +114,36 @@ const partnerVisuals = [
 ];
 
 const missionStack = [
-  ["People", "Helpdesk, onboarding, training, practical support, and a team your staff can reach."],
-  ["Devices", "Workstations, servers, mobile devices, patching, security tools, standards, and lifecycle planning."],
-  ["Cloud", "Microsoft 365, identity, email, files, collaboration, backup planning, and secure access."],
-  ["Network", "Switches, Wi-Fi, firewalls, cabling, closets, monitoring, segmentation, and performance."],
-  ["Facilities", "Cameras, access control, door schedules, recordings, and the physical layer that keeps sites connected."],
+  {
+    title: "People & support",
+    text: "Give staff a dependable team for everyday questions, new-hire setup, and help using workplace technology.",
+    includes: ["Helpdesk", "Onboarding", "Training", "Onsite support"],
+    href: "/managed-it",
+  },
+  {
+    title: "Devices & protection",
+    text: "Keep computers, servers, and mobile devices maintained, protected, and planned for replacement.",
+    includes: ["Patching", "Endpoint security", "Monitoring", "Lifecycle planning"],
+    href: "/managed-it",
+  },
+  {
+    title: "Microsoft 365 & cloud",
+    text: "Make email, identity, files, and collaboration easier to manage and secure.",
+    includes: ["Microsoft 365", "Identity", "Email & files", "Backup planning"],
+    href: "/kokomo-microsoft-365",
+  },
+  {
+    title: "Network & connectivity",
+    text: "Build reliable wired and wireless connections across your office and worksites.",
+    includes: ["Wi-Fi", "Switching", "Firewalls", "Cabling"],
+    href: "/networking",
+  },
+  {
+    title: "Cameras & access",
+    text: "Plan camera coverage and door access around how people use your buildings.",
+    includes: ["Security cameras", "Door access", "Schedules", "Recordings"],
+    href: "/security-camera-systems",
+  },
 ];
 
 const outcomes = [
@@ -180,18 +205,24 @@ export default function ServicesPage() {
                 <span className="rounded-full border border-white/10 bg-white/10 px-3 py-1.5 text-xs font-bold text-slate-200">Mission service map</span>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
-                {missionStack.map(([title, text], index) => (
-                  <div key={title} className={`animate-signal rounded-2xl border border-white/10 bg-white/10 p-5 transition duration-300 hover:border-mission-gold/40 hover:bg-white/[0.14] ${index === 4 ? "sm:col-span-2" : ""}`} style={{ animationDelay: `${index * 110}ms` }}>
+                {missionStack.map(({ title, text, includes, href }, index) => (
+                  <Link
+                    key={title}
+                    href={href}
+                    className={`group/card animate-signal flex min-h-52 flex-col rounded-2xl border border-white/10 bg-white/10 p-5 transition duration-300 hover:border-mission-gold/50 hover:bg-white/[0.15] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mission-gold ${index === 4 ? "sm:col-span-2" : ""}`}
+                    style={{ animationDelay: `${index * 110}ms` }}
+                  >
                     <div className="flex items-center justify-between gap-3">
-                      <div className="text-sm font-black uppercase tracking-[0.18em] text-mission-gold">0{index + 1}</div>
-                      <div className="h-3 w-3 rounded-full bg-mission-gold shadow-[0_0_18px_rgba(211,166,59,0.8)] motion-safe:animate-pulse motion-reduce:animate-none" />
+                      <span className="text-sm font-black uppercase tracking-[0.18em] text-mission-gold">0{index + 1}</span>
+                      <ArrowRightIcon className="h-5 w-5 text-white/70 transition-transform duration-300 group-hover/card:translate-x-1 group-hover/card:text-mission-gold" />
                     </div>
-                    <h2 className="mt-5 text-2xl font-black text-white">{title}</h2>
-                    <p className="mt-3 text-sm leading-6 text-slate-300">{text}</p>
-                    <div className={`mt-5 h-1.5 overflow-hidden rounded-full bg-white/10 ${index === 4 ? "sm:w-2/5" : ""}`}>
-                      <div className="h-full w-4/5 animate-data-bar rounded-full bg-mission-gold" />
+                    <h2 className="mt-4 text-xl font-black text-white sm:text-2xl">{title}</h2>
+                    <p className="mt-2 text-sm leading-6 text-slate-200">{text}</p>
+                    <div className="mt-4 border-t border-white/15 pt-3">
+                      <p className="text-[10px] font-black uppercase tracking-[0.16em] text-mission-gold">Includes</p>
+                      <p className="mt-1 text-xs leading-5 text-slate-300">{includes.join(" · ")}</p>
                     </div>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </div>
