@@ -204,12 +204,12 @@ export default function ServicesPage() {
                 </div>
                 <span className="rounded-full border border-white/10 bg-white/10 px-3 py-1.5 text-xs font-bold text-slate-200">Services at a glance</span>
               </div>
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {missionStack.map(({ title, text, includes, href }, index) => (
                   <Link
                     key={title}
                     href={href}
-                    className={`group/card animate-signal flex min-h-44 flex-col rounded-2xl border border-white/15 bg-white/[0.08] p-4 transition duration-300 hover:border-mission-gold/50 hover:bg-white/[0.14] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mission-gold ${index === 4 ? "sm:col-span-2" : ""}`}
+                    className={`group/card animate-signal flex min-h-44 flex-col rounded-2xl border border-white/15 bg-white/[0.08] p-4 transition duration-300 hover:border-mission-gold/50 hover:bg-white/[0.14] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mission-gold ${index === 4 ? "sm:col-span-2 xl:col-span-2" : ""}`}
                     style={{ animationDelay: `${index * 110}ms` }}
                   >
                     <div className="flex items-center justify-between gap-3">
