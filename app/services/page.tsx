@@ -5,7 +5,6 @@ import type { Metadata } from "next";
 import {
   ArrowRightIcon,
   BuildingOffice2Icon,
-  ChartBarIcon,
   CheckCircleIcon,
   CloudIcon,
   CpuChipIcon,
@@ -172,17 +171,6 @@ export default function ServicesPage() {
           </div>
 
           <div className="relative">
-            <div className="absolute -left-5 top-10 hidden rounded-2xl border border-white/10 bg-white/10 p-4 shadow-2xl shadow-black/20 backdrop-blur lg:block">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-mission-gold text-mission-ink">
-                  <ChartBarIcon className="h-5 w-5" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold uppercase text-slate-300">Coverage</div>
-                  <div className="text-sm font-black text-white">End-to-end</div>
-                </div>
-              </div>
-            </div>
             <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.08] p-4 shadow-2xl shadow-black/30 backdrop-blur sm:p-5">
               <div className="mb-4 flex items-center justify-between gap-4 px-1">
                 <div>
