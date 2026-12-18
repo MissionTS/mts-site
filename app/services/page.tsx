@@ -199,10 +199,10 @@ export default function ServicesPage() {
             <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.08] p-4 shadow-2xl shadow-black/30 backdrop-blur sm:p-5">
               <div className="mb-4 flex items-center justify-between gap-4 px-1">
                 <div>
-                  <p className="text-xs font-black uppercase tracking-[0.2em] text-mission-gold">Connected by design</p>
-                  <p className="mt-1 text-sm font-medium text-slate-200">One view across five technology layers</p>
+                  <p className="text-xs font-black uppercase tracking-[0.2em] text-mission-gold">Services that work together</p>
+                  <p className="mt-1 text-sm font-medium text-slate-200">Five areas we can review in one conversation</p>
                 </div>
-                <span className="rounded-full border border-white/10 bg-white/10 px-3 py-1.5 text-xs font-bold text-slate-200">Mission service map</span>
+                <span className="rounded-full border border-white/10 bg-white/10 px-3 py-1.5 text-xs font-bold text-slate-200">Services at a glance</span>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 {missionStack.map(({ title, text, includes, href }, index) => (
