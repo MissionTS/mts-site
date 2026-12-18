@@ -211,32 +211,47 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-white py-16">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid gap-4 md:grid-cols-4">
-            {outcomes.map((outcome) => (
-              <div key={outcome} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                <CheckCircleIcon className="h-7 w-7 text-mission-gold" />
-                <p className="mt-4 text-sm font-bold leading-6 text-slate-700">{outcome}</p>
-              </div>
+      <section className="bg-white px-6 py-12 lg:px-8 lg:py-16">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid gap-px overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-200 shadow-sm sm:grid-cols-2 xl:grid-cols-4">
+            {outcomes.map((outcome, index) => (
+              <article key={outcome} className="group flex min-h-40 items-start gap-4 bg-white p-6 transition-colors hover:bg-mission-mist/70 sm:p-7">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-mission-navy text-mission-gold transition-transform duration-300 group-hover:scale-105">
+                  <CheckCircleIcon className="h-6 w-6" />
+                </span>
+                <div>
+                  <span className="text-xs font-black uppercase tracking-[0.18em] text-mission-gold">0{index + 1}</span>
+                  <p className="mt-2 text-sm font-semibold leading-6 text-mission-ink">{outcome}</p>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-white pb-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-mission-mist shadow-sm">
-            <div className="grid gap-px bg-slate-200 md:grid-cols-4">
-              {partnerVisuals.map((visual) => (
-                <div key={visual.title} className="group bg-white p-6">
-                  <div className="flex h-44 items-center justify-center rounded-2xl bg-slate-50 p-5">
-                    <Image src={visual.image} alt={visual.alt} width={480} height={320} className="max-h-36 w-full object-contain transition duration-300 group-hover:scale-105" />
-                  </div>
-                  <div className="mt-4 text-sm font-black uppercase tracking-[0.18em] text-mission-navy">{visual.title}</div>
-                </div>
-              ))}
+      <section className="bg-mission-mist px-6 pb-16 pt-8 lg:px-8 lg:pb-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-black uppercase tracking-[0.2em] text-mission-navy">Technology in practice</p>
+              <h2 className="mt-2 text-2xl font-black tracking-tight text-mission-ink sm:text-3xl">Equipment and systems we put to work</h2>
             </div>
+            <span className="text-sm font-semibold text-slate-500">Designed around your space and your team</span>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {partnerVisuals.map((visual, index) => (
+              <article key={visual.title} className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                <div className="relative flex h-60 items-center justify-center overflow-hidden bg-gradient-to-br from-white via-white to-mission-mist p-5 sm:h-64">
+                  <div aria-hidden="true" className="absolute -right-8 -top-10 h-32 w-32 rounded-full border border-mission-navy/10 transition-transform duration-500 group-hover:scale-125" />
+                  <Image src={visual.image} alt={visual.alt} width={480} height={320} className="relative max-h-48 w-full object-contain transition-transform duration-500 group-hover:scale-110" />
+                  <span className="absolute left-5 top-5 rounded-full border border-slate-200 bg-white/90 px-3 py-1 text-xs font-bold text-mission-navy backdrop-blur">0{index + 1}</span>
+                </div>
+                <div className="flex items-center justify-between gap-3 border-t border-slate-100 px-5 py-4">
+                  <h3 className="text-sm font-extrabold text-mission-navy">{visual.title}</h3>
+                  <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-mission-gold transition-transform duration-300 group-hover:scale-150" />
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
