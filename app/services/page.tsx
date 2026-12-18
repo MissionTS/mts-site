@@ -211,7 +211,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-white px-6 py-12 lg:px-8 lg:py-16">
+      <section className="bg-mission-mist px-6 py-12 lg:px-8 lg:py-16">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-px overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-200 shadow-sm sm:grid-cols-2 xl:grid-cols-4">
             {outcomes.map((outcome, index) => (
@@ -229,29 +229,46 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-mission-mist px-6 pb-16 pt-8 lg:px-8 lg:pb-20">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-xs font-black uppercase tracking-[0.2em] text-mission-navy">Technology in practice</p>
-              <h2 className="mt-2 text-2xl font-black tracking-tight text-mission-ink sm:text-3xl">Equipment and systems we put to work</h2>
+      <section className="overflow-hidden bg-mission-ink px-6 py-16 text-white lg:px-8 lg:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+          <div>
+            <p className="text-sm font-black uppercase tracking-[0.2em] text-mission-gold">On-site installation</p>
+            <h2 className="mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl">From site walkthrough to confident handoff.</h2>
+            <p className="mt-5 text-lg leading-8 text-slate-300">We plan cabling, cameras, access control, and wireless around your building and daily workflows. Then we install, test, and document the work so your team knows how it fits together.</p>
+            <div className="mt-8 grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+              {[
+                { number: "01", title: "Survey the site", text: "Review the space, existing infrastructure, coverage goals, and project constraints." },
+                { number: "02", title: "Build the right plan", text: "Coordinate locations, pathways, equipment, responsibilities, and scope." },
+                { number: "03", title: "Install and document", text: "Test the system, label the work, and walk your team through the handoff." },
+              ].map((step) => (
+                <article key={step.number} className="rounded-2xl border border-white/10 bg-white/[0.06] p-4 transition duration-300 hover:border-mission-gold/40 hover:bg-white/10 sm:p-5">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-mission-gold text-xs font-black text-mission-ink">{step.number}</span>
+                    <h3 className="text-base font-extrabold">{step.title}</h3>
+                  </div>
+                  <p className="mt-3 text-sm leading-6 text-slate-300">{step.text}</p>
+                </article>
+              ))}
             </div>
-            <span className="text-sm font-semibold text-slate-500">Designed around your space and your team</span>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/structured-cabling-security" className="inline-flex items-center gap-2 rounded-xl bg-mission-gold px-5 py-3 font-extrabold text-mission-ink transition hover:-translate-y-0.5 hover:brightness-105">
+                Explore installation services <ArrowRightIcon className="h-4 w-4" />
+              </Link>
+              <Link href="/security-camera-systems" className="rounded-xl border border-white/20 px-5 py-3 font-bold text-white transition hover:bg-white/10">
+                Security camera systems
+              </Link>
+            </div>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            {partnerVisuals.map((visual, index) => (
-              <article key={visual.title} className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-                <div className="relative flex h-60 items-center justify-center overflow-hidden bg-gradient-to-br from-white via-white to-mission-mist p-5 sm:h-64">
-                  <div aria-hidden="true" className="absolute -right-8 -top-10 h-32 w-32 rounded-full border border-mission-navy/10 transition-transform duration-500 group-hover:scale-125" />
-                  <Image src={visual.image} alt={visual.alt} width={480} height={320} className="relative max-h-48 w-full object-contain transition-transform duration-500 group-hover:scale-110" />
-                  <span className="absolute left-5 top-5 rounded-full border border-slate-200 bg-white/90 px-3 py-1 text-xs font-bold text-mission-navy backdrop-blur">0{index + 1}</span>
-                </div>
-                <div className="flex items-center justify-between gap-3 border-t border-slate-100 px-5 py-4">
-                  <h3 className="text-sm font-extrabold text-mission-navy">{visual.title}</h3>
-                  <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-mission-gold transition-transform duration-300 group-hover:scale-150" />
-                </div>
-              </article>
-            ))}
+          <div className="group relative min-h-[420px] overflow-hidden rounded-[2rem] border border-white/10 bg-mission-navy shadow-2xl shadow-black/30 sm:min-h-[560px]">
+            <Image src="/photos/physical-security-monitoring.jpg" alt="Security camera views monitored for a commercial facility" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-mission-ink/90 via-mission-ink/15 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-mission-ink/50 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-slate-100 backdrop-blur">
+                <span className="h-2 w-2 rounded-full bg-mission-gold" />
+                Plan · Install · Test · Document
+              </span>
+              <p className="mt-4 max-w-lg text-2xl font-black leading-snug sm:text-3xl">Infrastructure designed around the way your facility works.</p>
+            </div>
           </div>
         </div>
       </section>
