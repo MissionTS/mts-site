@@ -142,12 +142,12 @@ export default function ServicesPage() {
       <SiteHeader />
       <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Services", path: "/services" }]} />
 
-      <section className="relative overflow-hidden bg-mission-ink text-white">
+      <section className="services-hero relative overflow-hidden bg-mission-ink text-white">
         <div className="absolute inset-0">
           <Image src="/photos/managed-it-team.jpg" alt="Mission employees working together on business technology" fill priority sizes="100vw" className="object-cover opacity-20" />
           <div className="absolute inset-0 bg-mission-ink/90" />
-          <div className="absolute left-1/2 top-0 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-mission-gold/20 blur-3xl" />
-          <div className="absolute right-0 top-20 h-[420px] w-[420px] rounded-full bg-mission-navy/50 blur-3xl" />
+          <div className="service-glow absolute left-1/2 top-0 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-mission-gold/20 blur-3xl" />
+          <div className="service-glow service-glow-delay absolute right-0 top-20 h-[420px] w-[420px] rounded-full bg-mission-navy/50 blur-3xl" />
         </div>
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-[0.95fr_1.05fr] lg:px-8 lg:py-24">
           <div>
@@ -155,7 +155,7 @@ export default function ServicesPage() {
               <SparklesIcon className="h-4 w-4 text-mission-gold" />
               A full technology team, organized around your mission
             </div>
-            <h1 className="text-5xl font-black tracking-tight sm:text-6xl lg:text-7xl">
+            <h1 className="max-w-3xl text-5xl font-black leading-[1.03] tracking-tight sm:text-6xl lg:text-6xl xl:text-7xl">
               Services that connect every layer of your <span className="text-mission-gold">technology stack.</span>
             </h1>
             <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-300 sm:text-xl">
@@ -183,17 +183,24 @@ export default function ServicesPage() {
                 </div>
               </div>
             </div>
-            <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.08] p-4 shadow-2xl shadow-black/30 backdrop-blur">
+            <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.08] p-4 shadow-2xl shadow-black/30 backdrop-blur sm:p-5">
+              <div className="mb-4 flex items-center justify-between gap-4 px-1">
+                <div>
+                  <p className="text-xs font-black uppercase tracking-[0.2em] text-mission-gold">Connected by design</p>
+                  <p className="mt-1 text-sm font-medium text-slate-200">One view across five technology layers</p>
+                </div>
+                <span className="rounded-full border border-white/10 bg-white/10 px-3 py-1.5 text-xs font-bold text-slate-200">Mission service map</span>
+              </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 {missionStack.map(([title, text], index) => (
-                  <div key={title} className="animate-signal rounded-2xl border border-white/10 bg-white/10 p-5" style={{ animationDelay: `${index * 140}ms` }}>
+                  <div key={title} className={`animate-signal rounded-2xl border border-white/10 bg-white/10 p-5 transition duration-300 hover:border-mission-gold/40 hover:bg-white/[0.14] ${index === 4 ? "sm:col-span-2" : ""}`} style={{ animationDelay: `${index * 110}ms` }}>
                     <div className="flex items-center justify-between gap-3">
                       <div className="text-sm font-black uppercase tracking-[0.18em] text-mission-gold">0{index + 1}</div>
-                      <div className="h-3 w-3 rounded-full bg-mission-gold shadow-[0_0_18px_rgba(211,166,59,0.8)]" />
+                      <div className="h-3 w-3 rounded-full bg-mission-gold shadow-[0_0_18px_rgba(211,166,59,0.8)] motion-safe:animate-pulse motion-reduce:animate-none" />
                     </div>
                     <h2 className="mt-5 text-2xl font-black text-white">{title}</h2>
                     <p className="mt-3 text-sm leading-6 text-slate-300">{text}</p>
-                    <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-white/10">
+                    <div className={`mt-5 h-1.5 overflow-hidden rounded-full bg-white/10 ${index === 4 ? "sm:w-2/5" : ""}`}>
                       <div className="h-full w-4/5 animate-data-bar rounded-full bg-mission-gold" />
                     </div>
                   </div>
