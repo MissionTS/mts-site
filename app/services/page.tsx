@@ -116,31 +116,31 @@ const partnerVisuals = [
 const missionStack = [
   {
     title: "People & support",
-    text: "Give staff a dependable team for everyday questions, new-hire setup, and help using workplace technology.",
+    text: "Help staff get timely answers and get new hires ready to work.",
     includes: ["Helpdesk", "Onboarding", "Training", "Onsite support"],
     href: "/managed-it",
   },
   {
     title: "Devices & protection",
-    text: "Keep computers, servers, and mobile devices maintained, protected, and planned for replacement.",
-    includes: ["Patching", "Endpoint security", "Monitoring", "Lifecycle planning"],
+    text: "Keep business devices protected, maintained, and ready.",
+    includes: ["Patching", "Endpoint security", "Monitoring", "Refresh plans"],
     href: "/managed-it",
   },
   {
     title: "Microsoft 365 & cloud",
-    text: "Make email, identity, files, and collaboration easier to manage and secure.",
+    text: "Help teams work securely across email, files, and collaboration.",
     includes: ["Microsoft 365", "Identity", "Email & files", "Backup planning"],
     href: "/kokomo-microsoft-365",
   },
   {
     title: "Network & connectivity",
-    text: "Build reliable wired and wireless connections across your office and worksites.",
+    text: "Keep offices and worksites reliably connected.",
     includes: ["Wi-Fi", "Switching", "Firewalls", "Cabling"],
     href: "/networking",
   },
   {
     title: "Cameras & access",
-    text: "Plan camera coverage and door access around how people use your buildings.",
+    text: "See what is happening and manage who can enter.",
     includes: ["Security cameras", "Door access", "Schedules", "Recordings"],
     href: "/security-camera-systems",
   },
@@ -196,7 +196,7 @@ export default function ServicesPage() {
           </div>
 
           <div className="relative">
-            <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.08] p-4 shadow-2xl shadow-black/30 backdrop-blur sm:p-5">
+            <div className="overflow-hidden rounded-3xl border border-white/20 bg-mission-ink/85 p-4 shadow-2xl shadow-black/40 backdrop-blur-md sm:p-5">
               <div className="mb-4 flex items-center justify-between gap-4 px-1">
                 <div>
                   <p className="text-xs font-black uppercase tracking-[0.2em] text-mission-gold">Services that work together</p>
@@ -209,18 +209,18 @@ export default function ServicesPage() {
                   <Link
                     key={title}
                     href={href}
-                    className={`group/card animate-signal flex min-h-52 flex-col rounded-2xl border border-white/10 bg-white/10 p-5 transition duration-300 hover:border-mission-gold/50 hover:bg-white/[0.15] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mission-gold ${index === 4 ? "sm:col-span-2" : ""}`}
+                    className={`group/card animate-signal flex min-h-44 flex-col rounded-2xl border border-white/15 bg-white/[0.08] p-4 transition duration-300 hover:border-mission-gold/50 hover:bg-white/[0.14] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mission-gold ${index === 4 ? "sm:col-span-2" : ""}`}
                     style={{ animationDelay: `${index * 110}ms` }}
                   >
                     <div className="flex items-center justify-between gap-3">
                       <span className="text-sm font-black uppercase tracking-[0.18em] text-mission-gold">0{index + 1}</span>
                       <ArrowRightIcon className="h-5 w-5 text-white/70 transition-transform duration-300 group-hover/card:translate-x-1 group-hover/card:text-mission-gold" />
                     </div>
-                    <h2 className="mt-4 text-xl font-black text-white sm:text-2xl">{title}</h2>
-                    <p className="mt-2 text-sm leading-6 text-slate-200">{text}</p>
-                    <div className="mt-4 border-t border-white/15 pt-3">
+                    <h2 className="mt-3 text-xl font-black leading-tight text-white sm:text-2xl">{title}</h2>
+                    <p className="mt-2 text-sm leading-5 text-slate-100">{text}</p>
+                    <div className="mt-3 border-t border-white/20 pt-2.5">
                       <p className="text-[10px] font-black uppercase tracking-[0.16em] text-mission-gold">Includes</p>
-                      <p className="mt-1 text-xs leading-5 text-slate-300">{includes.join(" · ")}</p>
+                      <p className="mt-1 text-xs leading-5 text-slate-200">{includes.join(" · ")}</p>
                     </div>
                   </Link>
                 ))}
