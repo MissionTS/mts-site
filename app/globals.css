@@ -107,7 +107,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .service-glow,\n  .services-hero .animate-signal,\n  .services-hero .animate-data-bar,\n  .animate-signal,
+  .service-glow,
+  .services-hero .animate-signal,
+  .services-hero .animate-data-bar,
+  .animate-signal,
   .animate-data-bar,
   .hero-motion > *,
   .hero-motion h1,
