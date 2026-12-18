@@ -93,7 +93,7 @@ export default function ResourcesPage() {
       <section className="hero-motion relative overflow-hidden bg-mission-ink text-white">
         <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-mission-gold/20 blur-3xl" />
         <div className="absolute bottom-0 left-0 h-72 w-72 rounded-full bg-mission-navy/70 blur-3xl" />
-        <div className="relative mx-auto max-w-screen-2xl px-6 py-20 lg:px-8 lg:py-28">
+        <div className="relative mx-auto max-w-none px-6 py-20 lg:px-12 2xl:px-16 lg:py-28">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-bold text-slate-100"><SparklesIcon className="h-4 w-4 text-mission-gold" /> Mission Knowledge Hub</div>
             <h1 className="mt-7 text-5xl font-black tracking-tight sm:text-6xl lg:text-7xl">A little light for the next technology decision.</h1>
@@ -106,7 +106,7 @@ export default function ResourcesPage() {
         </div>
       </section>
       <section id="guides" className="bg-mission-mist py-20 lg:py-24">
-        <div className="mx-auto max-w-screen-2xl px-6 lg:px-8">
+        <div className="mx-auto max-w-none px-6 lg:px-12 2xl:px-16">
           <section id="ai-for-business" aria-labelledby="ai-for-business-title" className="relative mb-14 overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-xl">
             <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
               <div className="relative isolate overflow-hidden bg-mission-ink p-7 text-white sm:p-10 lg:p-12">
@@ -144,7 +144,7 @@ export default function ResourcesPage() {
         </div>
       </section>
       <section id="provider-faqs" className="bg-mission-mist py-20 lg:py-24">
-        <div className="mx-auto max-w-screen-2xl px-6 lg:px-8">
+        <div className="mx-auto max-w-none px-6 lg:px-12 2xl:px-16">
           <div className="max-w-3xl">
             <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-mission-navy">Straight answers</p>
             <h2 className="mt-3 text-4xl font-black tracking-tight text-mission-ink sm:text-5xl">Common questions about IT providers</h2>
@@ -159,7 +159,7 @@ export default function ResourcesPage() {
           <p className="mt-8 text-base leading-7 text-slate-600">Explore <Link href="/managed-it" className="font-bold text-mission-navy underline decoration-mission-gold underline-offset-4">managed IT services</Link> and <Link href="/cybersecurity" className="font-bold text-mission-navy underline decoration-mission-gold underline-offset-4">cybersecurity</Link> from Mission.</p>
         </div>
       </section>
-      <section className="bg-white py-20"><div className="mx-auto grid max-w-screen-2xl gap-10 px-6 lg:grid-cols-[1fr_0.8fr] lg:items-center lg:px-8"><div><p className="text-sm font-extrabold uppercase tracking-[0.18em] text-mission-navy">Need a signal, not another article?</p><h2 className="mt-3 text-4xl font-black tracking-tight text-mission-ink sm:text-5xl">Bring us the messy version.</h2><p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600">If a guide gives you three more questions, that is a good place to start. Mission can help translate the situation into a clear next move.</p><Link href="/#contact" className="mt-8 inline-flex items-center gap-2 rounded-xl bg-mission-gold px-6 py-3.5 font-extrabold text-mission-ink transition hover:brightness-105">Talk with Mission <ArrowRightIcon className="h-4 w-4" /></Link></div><div className="rounded-3xl bg-mission-navy p-8 text-white"><div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-mission-gold text-mission-ink"><SparklesIcon className="h-7 w-7" /></div><h3 className="mt-6 text-2xl font-black">The knowledge principle</h3><p className="mt-3 leading-7 text-slate-200">Good technology guidance should make the next decision easier to see, not make the room feel darker.</p></div></div></section>
+      <section className="bg-white py-20"><div className="mx-auto grid max-w-none gap-10 px-6 lg:grid-cols-[1fr_0.8fr] lg:items-center lg:px-12 2xl:px-16"><div><p className="text-sm font-extrabold uppercase tracking-[0.18em] text-mission-navy">Need a signal, not another article?</p><h2 className="mt-3 text-4xl font-black tracking-tight text-mission-ink sm:text-5xl">Bring us the messy version.</h2><p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600">If a guide gives you three more questions, that is a good place to start. Mission can help translate the situation into a clear next move.</p><Link href="/#contact" className="mt-8 inline-flex items-center gap-2 rounded-xl bg-mission-gold px-6 py-3.5 font-extrabold text-mission-ink transition hover:brightness-105">Talk with Mission <ArrowRightIcon className="h-4 w-4" /></Link></div><div className="rounded-3xl bg-mission-navy p-8 text-white"><div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-mission-gold text-mission-ink"><SparklesIcon className="h-7 w-7" /></div><h3 className="mt-6 text-2xl font-black">The knowledge principle</h3><p className="mt-3 leading-7 text-slate-200">Good technology guidance should make the next decision easier to see, not make the room feel darker.</p></div></div></section>
       <SiteFooter />
     </main>
   );
