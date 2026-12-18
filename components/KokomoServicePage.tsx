@@ -11,6 +11,7 @@ type ServiceItem = { title: string; text: string };
 type FAQ = { question: string; answer: string };
 
 const localServiceLinks = [
+  { title: "Mission Connect business phone systems", href: "/kokomo-business-phone-systems" },
   { title: "Cybersecurity", href: "/kokomo-cybersecurity" },
   { title: "Microsoft 365 support", href: "/kokomo-microsoft-365" },
   { title: "Business networking & Wi-Fi", href: "/kokomo-networking" },

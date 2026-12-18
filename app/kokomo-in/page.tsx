@@ -24,6 +24,7 @@ const services = [
   { title: "Cybersecurity & recovery", text: "Strengthen sign-ins, protect devices and email, and review backup and recovery needs with a security plan built around the work your organization does.", href: "/kokomo-cybersecurity" },
   { title: "Microsoft 365 & cloud", text: "Make email, Teams, SharePoint, OneDrive, identity, and device management easier to use and administer.", href: "/kokomo-microsoft-365" },
   { title: "Business networks & Wi-Fi", text: "Address weak wireless, network bottlenecks, and connected equipment across your office, shop floor, or facility.", href: "/kokomo-networking" },
+  { title: "Mission Connect business phones", text: "Plan VoIP calling, number porting, call routing, and mobile options with a team that can coordinate phone systems with your broader IT environment.", href: "/kokomo-business-phone-systems" },
   { title: "Cameras & access control", text: "Plan connected security systems around entrances, staff workflows, network capacity, and the needs of your building.", href: "/kokomo-security-installation" },
   { title: "Structured cabling", text: "Coordinate cable runs, network closets, testing, labeling, and documentation for new work and existing facilities.", href: "/kokomo-structured-cabling" },
 ];

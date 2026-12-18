@@ -23,9 +23,10 @@ type ServicePageProps = {
   heroBackgroundImage?: string;
   ctaBackgroundImage?: string;
   breadcrumbPath?: string;
+  localPageLink?: { href: string; title: string; text: string; linkText: string };
 };
 
-export function ServicePage({ eyebrow, title, accent, introduction, heroImage, heroImageAlt, outcomes, services, situations, process, faqs, partnerShowcase, industryExperience, certifications, heroBackgroundImage, ctaBackgroundImage, breadcrumbPath }: ServicePageProps) {
+export function ServicePage({ eyebrow, title, accent, introduction, heroImage, heroImageAlt, outcomes, services, situations, process, faqs, partnerShowcase, industryExperience, certifications, heroBackgroundImage, ctaBackgroundImage, breadcrumbPath, localPageLink }: ServicePageProps) {
   return (
     <main>
       <SiteHeader />
@@ -98,6 +99,21 @@ export function ServicePage({ eyebrow, title, accent, introduction, heroImage, h
           </div>
         </div>
       </section>
+
+      {localPageLink && (
+        <section className="bg-white px-6 py-12 lg:px-8">
+          <div className="mx-auto flex max-w-7xl flex-col gap-5 rounded-3xl border border-slate-200 bg-mission-mist p-7 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-3xl">
+              <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-mission-navy">Kokomo service area</p>
+              <h2 className="mt-2 text-2xl font-black text-mission-ink">{localPageLink.title}</h2>
+              <p className="mt-2 leading-7 text-slate-600">{localPageLink.text}</p>
+            </div>
+            <Link href={localPageLink.href} className="inline-flex shrink-0 items-center gap-2 font-extrabold text-mission-navy hover:underline">
+              {localPageLink.linkText}<ArrowRightIcon className="h-4 w-4" />
+            </Link>
+          </div>
+        </section>
+      )}
 
       <section className="bg-mission-mist py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">

@@ -27,6 +27,7 @@ const coreRoutes = [
   "/kokomo-microsoft-365",
   "/kokomo-structured-cabling",
   "/kokomo-security-installation",
+  "/kokomo-business-phone-systems",
   "/healthcare",
   "/cyber-insurance-readiness-checklist",
 ];
