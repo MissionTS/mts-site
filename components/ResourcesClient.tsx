@@ -101,12 +101,17 @@ export default function ResourcesPage() {
       <section className="hero-motion relative overflow-hidden bg-mission-ink text-white">
         <div aria-hidden="true" className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-mission-gold/20 blur-3xl" />
         <div aria-hidden="true" className="absolute bottom-0 left-0 h-72 w-72 rounded-full bg-mission-navy/70 blur-3xl" />
-        <div className="relative mx-auto w-full max-w-none px-6 py-16 sm:px-8 lg:px-12 lg:py-20 2xl:px-16">
-          <div className="max-w-4xl">
+        <div className="relative mx-auto grid w-full max-w-none items-center gap-10 px-6 py-14 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)] lg:gap-14 lg:px-12 lg:py-20 2xl:gap-20 2xl:px-16">
+          <div className="max-w-6xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-bold text-slate-100"><SparklesIcon aria-hidden="true" className="h-4 w-4 text-mission-gold" /> Mission Knowledge Hub</div>
-            <h1 className="mt-6 text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">A little light for the next technology decision.</h1>
-            <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-300">Practical answers for the technology questions on your desk today.</p>
-            <form onSubmit={(event) => { event.preventDefault(); document.getElementById("guide-library")?.scrollIntoView({ behavior: "smooth" }); }} className="mt-8 flex w-full max-w-2xl items-center gap-3 rounded-2xl bg-white px-4 py-3 text-base font-semibold text-slate-600 shadow-lg focus-within:ring-4 focus-within:ring-mission-gold/30">
+            <h1 className="mt-6 max-w-5xl text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl 2xl:text-7xl">A little light for the next technology decision.</h1>
+            <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300 sm:text-xl">Practical answers for the technology questions on your desk today.</p>
+          </div>
+          <div className="w-full border-l-2 border-mission-gold/70 py-1 pl-6 sm:pl-8 lg:ml-auto lg:max-w-2xl lg:border-l-4">
+            <p className="text-xs font-black uppercase tracking-[0.18em] text-mission-gold">Find a useful answer</p>
+            <h2 className="mt-3 text-2xl font-black tracking-tight text-white sm:text-3xl">What are you working through?</h2>
+            <p className="mt-3 max-w-xl leading-7 text-slate-300">Search practical guidance on business IT, cybersecurity, and technology decisions.</p>
+            <form onSubmit={(event) => { event.preventDefault(); document.getElementById("guide-library")?.scrollIntoView({ behavior: "smooth" }); }} className="mt-6 flex w-full items-center gap-3 rounded-2xl bg-white px-4 py-3 text-base font-semibold text-slate-600 shadow-lg focus-within:ring-4 focus-within:ring-mission-gold/30">
               <MagnifyingGlassIcon aria-hidden="true" className="ml-1 h-6 w-6 shrink-0 text-mission-navy" />
               <label className="sr-only" htmlFor="resource-search">Search the guide library</label>
               <input id="resource-search" type="search" value={query} onChange={(event) => { setQuery(event.target.value); setShowAllGuides(false); }} placeholder="Search the guide library" className="min-w-0 flex-1 bg-transparent text-mission-ink outline-none placeholder:text-slate-400" />

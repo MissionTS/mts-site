@@ -42,15 +42,15 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur">
       <div className="bg-mission-ink text-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-end gap-4 px-6 py-2 text-xs font-bold sm:gap-6 lg:px-8">
-          <a href="tel:+17652458515" className="text-slate-200 transition hover:text-mission-gold">Helpdesk: (765) 245-8515</a>
+        <div className="mx-auto flex w-full max-w-none items-center justify-end gap-2 px-4 py-2 text-xs font-bold sm:gap-6 sm:px-8 lg:px-12 2xl:px-16">
+          <a href="tel:+17652458515" className="text-slate-200 transition hover:text-mission-gold"><span className="hidden sm:inline">Helpdesk: </span>(765) 245-8515</a>
           <span className="h-3 w-px bg-white/20" aria-hidden="true" />
           <Link href={remoteSupportUrl} target="_blank" rel="noopener noreferrer" className="text-mission-gold transition hover:text-white">Remote Support <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
-      <div className="relative mx-auto flex max-w-7xl items-center justify-between bg-mission-navy px-6 py-4 lg:bg-transparent lg:px-8">
+      <div className="relative mx-auto flex w-full max-w-none items-center justify-between bg-mission-navy px-6 py-4 sm:px-8 lg:bg-transparent lg:px-12 2xl:px-16">
         <Link href="/" aria-label="Mission Technology Solutions home" className="shrink-0" onClick={() => setMenuOpen(false)}>
-          <Image src="/brand/mission-wordmark-white.png" alt="Mission Technology Solutions" width={4980} height={539} priority className="absolute left-1/2 top-1/2 h-auto w-[255px] -translate-x-1/2 -translate-y-1/2 sm:static sm:w-[260px] sm:translate-x-0 sm:translate-y-0 lg:hidden" />
+          <Image src="/brand/mission-wordmark-white.png" alt="Mission Technology Solutions" width={4980} height={539} priority className="absolute left-1/2 top-1/2 h-auto w-[180px] -translate-x-1/2 -translate-y-1/2 min-[360px]:w-[210px] sm:static sm:w-[260px] sm:translate-x-0 sm:translate-y-0 lg:hidden" />
           <Image src="/brand/mission-wordmark-blue.png" alt="Mission Technology Solutions" width={4980} height={539} priority className="hidden h-auto w-[260px] lg:block xl:w-[300px]" />
         </Link>
         <nav className="hidden items-center gap-5 xl:gap-6 lg:flex" aria-label="Primary navigation">
@@ -76,7 +76,7 @@ export function SiteHeader() {
       </div>
       {menuOpen && (
         <div id="mobile-navigation" className="border-t border-slate-200 bg-white px-6 py-5 shadow-xl lg:hidden">
-          <nav className="mx-auto max-w-7xl" aria-label="Mobile navigation">
+          <nav className="mx-auto w-full max-w-none" aria-label="Mobile navigation">
             <div className="grid gap-1">
               {nav.map((item) => item.label === "Services" || item.label === "Industries" ? <details key={item.href} className="group rounded-xl"><summary className="flex cursor-pointer list-none items-center justify-between rounded-xl px-4 py-3.5 text-base font-bold text-slate-700 transition hover:bg-mission-mist hover:text-mission-navy">{item.label}<ChevronDownIcon className="h-5 w-5 transition group-open:rotate-180" /></summary><div className="mb-2 ml-4 grid gap-1 border-l-2 border-mission-gold/40 pl-3">{(item.label === "Services" ? serviceLinks : industryLinks).map(([label, description, href]) => <Link key={label} href={href ?? `/industries#${label.toLowerCase().replaceAll(" ", "-")}`} onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-2 text-sm font-bold text-slate-600 hover:bg-mission-mist hover:text-mission-navy"><span className="block">{label}</span><span className="mt-0.5 block text-xs font-medium text-slate-400">{description}</span></Link>)}</div></details> : <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)} className="rounded-xl px-4 py-3.5 text-base font-bold text-slate-700 transition hover:bg-mission-mist hover:text-mission-navy">{item.label}</Link>)}
             </div>
