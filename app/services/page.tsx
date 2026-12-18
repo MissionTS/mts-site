@@ -142,7 +142,7 @@ export default function ServicesPage() {
       <SiteHeader />
       <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Services", path: "/services" }]} />
 
-      <section className="services-hero relative overflow-hidden bg-mission-ink text-white">
+      <section className="services-hero hero-motion relative overflow-hidden bg-mission-ink text-white">
         <div className="absolute inset-0">
           <Image src="/photos/managed-it-team.jpg" alt="Mission employees working together on business technology" fill priority sizes="100vw" className="object-cover opacity-20" />
           <div className="absolute inset-0 bg-mission-ink/90" />
