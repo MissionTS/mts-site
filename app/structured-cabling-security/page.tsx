@@ -14,8 +14,8 @@ export default function StructuredCablingSecurityPage() {
     title="A stronger foundation for"
     accent="connected, secure facilities."
     introduction="Reliable technology starts behind the walls and extends to every door, camera, access point, and workstation. Mission designs and installs structured cabling and physical security systems that are clean, scalable, and built for everyday use."
-    heroImage="/photos/partners/verkada-access-controller-hero.jpg"
-    heroImageAlt="Modern access control hardware installed in a commercial building"
+    heroImage="/photos/installations/installation-team-collage.jpg"
+    heroImageAlt="Mission installation technicians working on low-voltage cabling and network equipment"
     outcomes={["Clean, labeled infrastructure that is easier to manage", "Reliable connectivity where your people and devices need it", "Better visibility across entrances and critical areas", "Consistent access controls with room to grow"]}
     services={[
       { title: "Structured Cabling", text: "Professional copper and fiber cabling, pathways, termination, labeling, testing, certification, and clean infrastructure for modern PoE systems." },

@@ -259,16 +259,19 @@ export default function ServicesPage() {
               </Link>
             </div>
           </div>
-          <div className="group relative min-h-[420px] overflow-hidden rounded-[2rem] border border-white/10 bg-mission-navy shadow-2xl shadow-black/30 sm:min-h-[560px]">
-            <Image src="/photos/physical-security-monitoring.jpg" alt="Security camera views monitored for a commercial facility" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />
-            <div className="absolute inset-0 bg-gradient-to-t from-mission-ink/90 via-mission-ink/15 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-mission-ink/50 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-slate-100 backdrop-blur">
-                <span className="h-2 w-2 rounded-full bg-mission-gold" />
-                Plan · Install · Test · Document
-              </span>
-              <p className="mt-4 max-w-lg text-2xl font-black leading-snug sm:text-3xl">Infrastructure designed around the way your facility works.</p>
-            </div>
+          <div className="grid grid-cols-2 gap-4">
+            {[
+              { title: "Low-voltage & rack work", src: "/photos/installations/low-voltage-rack-install.jpg", alt: "Technician dressing blue low-voltage cabling inside a commercial network rack" },
+              { title: "Security camera installation", src: "/photos/installations/security-camera-install.jpg", alt: "Commercial security camera mounted on an exterior masonry wall" },
+              { title: "Wireless access-point install", src: "/photos/installations/wireless-access-point-install.jpg", alt: "Technician installing a wireless access point in an office ceiling" },
+              { title: "Card-reader installation", src: "/photos/installations/access-control-reader-install.jpg", alt: "Employee presenting a phone at an installed door access reader" },
+            ].map((photo) => (
+              <figure key={photo.title} className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-mission-navy shadow-xl shadow-black/20">
+                <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-mission-ink/90 via-transparent to-transparent" />
+                <figcaption className="absolute inset-x-0 bottom-0 px-4 pb-4 text-sm font-extrabold leading-5 text-white sm:px-5 sm:pb-5">{photo.title}</figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
