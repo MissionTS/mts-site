@@ -173,7 +173,7 @@ export default function ServicesPage() {
           <div className="service-glow absolute left-1/2 top-0 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-mission-gold/20 blur-3xl" />
           <div className="service-glow service-glow-delay absolute right-0 top-20 h-[420px] w-[420px] rounded-full bg-mission-navy/50 blur-3xl" />
         </div>
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-[0.95fr_1.05fr] lg:px-8 lg:py-24">
+        <div className="relative mx-auto grid max-w-screen-2xl items-center gap-10 px-6 py-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:px-10 lg:py-24">
           <div>
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-bold text-slate-100 backdrop-blur">
               <SparklesIcon className="h-4 w-4 text-mission-gold" />
@@ -196,7 +196,7 @@ export default function ServicesPage() {
           </div>
 
           <div className="relative">
-            <div className="overflow-hidden rounded-3xl border border-white/20 bg-mission-ink/85 p-4 shadow-2xl shadow-black/40 backdrop-blur-md sm:p-5">
+            <div className="overflow-hidden rounded-3xl border border-white/20 bg-mission-ink/90 p-4 shadow-2xl shadow-black/40 backdrop-blur-md sm:p-5">
               <div className="mb-4 flex items-center justify-between gap-4 px-1">
                 <div>
                   <p className="text-xs font-black uppercase tracking-[0.2em] text-mission-gold">Services that work together</p>
@@ -204,12 +204,12 @@ export default function ServicesPage() {
                 </div>
                 <span className="rounded-full border border-white/10 bg-white/10 px-3 py-1.5 text-xs font-bold text-slate-200">Services at a glance</span>
               </div>
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid gap-3 sm:grid-cols-2">
                 {missionStack.map(({ title, text, includes, href }, index) => (
                   <Link
                     key={title}
                     href={href}
-                    className={`group/card animate-signal flex min-h-44 flex-col rounded-2xl border border-white/15 bg-white/[0.08] p-4 transition duration-300 hover:border-mission-gold/50 hover:bg-white/[0.14] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mission-gold ${index === 4 ? "sm:col-span-2 xl:col-span-2" : ""}`}
+                    className={`group/card animate-signal flex min-h-44 flex-col rounded-2xl border border-white/15 bg-white/[0.08] p-4 transition duration-300 hover:border-mission-gold/50 hover:bg-white/[0.14] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mission-gold ${index === 4 ? "sm:col-span-2" : ""}`}
                     style={{ animationDelay: `${index * 110}ms` }}
                   >
                     <div className="flex items-center justify-between gap-3">
