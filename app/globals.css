@@ -85,8 +85,29 @@ body {
 .hero-motion p { animation-delay: 320ms; }
 .hero-motion a { animation-delay: 460ms; }
 
+@keyframes service-glow-drift {
+  0%, 100% { opacity: .72; transform: scale(1) translate3d(0, 0, 0); }
+  50% { opacity: 1; transform: scale(1.1) translate3d(-2%, 2%, 0); }
+}
+
+.service-glow {
+  animation: service-glow-drift 14s ease-in-out infinite;
+}
+
+.service-glow-delay {
+  animation-delay: -7s;
+}
+
+.services-hero .animate-signal {
+  animation-duration: 700ms;
+}
+
+.services-hero .animate-data-bar {
+  animation-duration: 1200ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-signal,
+  .service-glow,\n  .services-hero .animate-signal,\n  .services-hero .animate-data-bar,\n  .animate-signal,
   .animate-data-bar,
   .hero-motion > *,
   .hero-motion h1,
