@@ -130,7 +130,69 @@ export default function AboutPage() {
       </div>
     </section>
 
-    <section className="bg-white py-20 lg:py-24"><div className="mx-auto max-w-7xl px-6 lg:px-8"><div className="max-w-3xl"><p className="text-sm font-extrabold uppercase tracking-[0.18em] text-mission-navy">Certifications & expertise</p><h2 className="mt-3 text-4xl font-black tracking-tight text-mission-ink sm:text-5xl">Experience you can build on.</h2><p className="mt-5 text-lg leading-8 text-slate-600">Our team brings recognized credentials across infrastructure, wireless, cybersecurity, incident response, and enterprise networking.</p></div><div className="mt-10 grid items-center gap-5 rounded-3xl border border-slate-200 bg-mission-mist p-5 sm:grid-cols-2 lg:grid-cols-4"><div className="flex h-24 items-center justify-center rounded-2xl bg-white p-3"><Image src="/certifications/comptia.png" alt="CompTIA certification badges" width={1000} height={300} className="max-h-full w-auto object-contain" /></div><div className="flex h-24 items-center justify-center rounded-2xl bg-white p-3"><Image src="/certifications/cisco.png" alt="Cisco CCNA and CCNP certification marks" width={800} height={450} className="max-h-full w-auto object-contain" /></div><div className="flex h-24 items-center justify-center rounded-2xl bg-slate-950 p-3"><Image src="/certifications/cissp.png" alt="CISSP certification mark" width={500} height={500} className="max-h-full w-auto object-contain" /></div><div className="flex h-24 items-center justify-center rounded-2xl bg-white p-3"><Image src="/certifications/ecir.png" alt="eCIR Incident Response certification badge" width={256} height={304} className="max-h-full w-auto object-contain" /></div></div><div className="mt-12 space-y-10">{certificationGroups.map(([group, certs]) => <div key={group as string}><h3 className="text-2xl font-black text-mission-ink">{group}</h3><div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{(certs as string[]).map((cert) => <div key={cert} className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-mission-mist/60 p-5"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-mission-navy text-mission-gold"><ShieldCheckIcon className="h-5 w-5" /></div><p className="pt-1 text-sm font-extrabold leading-6 text-mission-ink">{cert}</p></div>)}</div></div>)}</div></div></section>
+    <section id="expertise" className="relative isolate overflow-hidden bg-mission-mist py-20 lg:py-28">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full border border-mission-navy/10" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-8 top-0 h-full w-1/2 bg-[radial-gradient(ellipse_at_top_right,rgba(217,167,55,0.12),transparent_62%)]" />
+      <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+          <div className="max-w-3xl">
+            <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-mission-navy">Certifications &amp; expertise</p>
+            <h2 className="mt-3 text-4xl font-black tracking-tight text-mission-ink sm:text-5xl">Experience you can build on.</h2>
+            <p className="mt-5 text-lg leading-8 text-slate-600">Our team brings recognized credentials across infrastructure, wireless, cybersecurity, incident response, and enterprise networking.</p>
+          </div>
+          <div className="lg:justify-self-end">
+            <span className="inline-flex items-center gap-2 rounded-full border border-mission-navy/10 bg-white/80 px-4 py-2 text-sm font-bold text-mission-navy shadow-sm">
+              <ShieldCheckIcon className="h-4 w-4 text-mission-gold" />
+              Four areas of expertise
+            </span>
+          </div>
+        </div>
+
+        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="flex h-24 items-center justify-center rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <Image src="/certifications/comptia.png" alt="CompTIA certification badges" width={1000} height={300} className="max-h-full w-auto object-contain" />
+          </div>
+          <div className="flex h-24 items-center justify-center rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <Image src="/certifications/cisco.png" alt="Cisco CCNA and CCNP certification marks" width={800} height={450} className="max-h-full w-auto object-contain" />
+          </div>
+          <div className="flex h-24 items-center justify-center rounded-2xl border border-slate-900 bg-slate-950 p-4 shadow-sm">
+            <Image src="/certifications/cissp.png" alt="CISSP certification mark" width={500} height={500} className="max-h-full w-auto object-contain" />
+          </div>
+          <div className="flex h-24 items-center justify-center rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <Image src="/certifications/ecir.png" alt="eCIR Incident Response certification badge" width={256} height={304} className="max-h-full w-auto object-contain" />
+          </div>
+        </div>
+
+        <div className="mt-12 grid gap-5 lg:grid-cols-2">
+          {certificationGroups.map(([group, certs], groupIndex) => (
+            <article key={group as string} className="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-8">
+              <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-mission-navy via-mission-navy/70 to-mission-gold" />
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-center gap-4">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-mission-navy text-sm font-black tracking-wide text-mission-gold">
+                    0{groupIndex + 1}
+                  </span>
+                  <div>
+                    <h3 className="text-xl font-black text-mission-ink sm:text-2xl">{group as string}</h3>
+                    <p className="mt-1 text-sm text-slate-500">{(certs as string[]).length} credentials</p>
+                  </div>
+                </div>
+                <ShieldCheckIcon aria-hidden="true" className="mt-1 h-6 w-6 shrink-0 text-mission-navy/30 transition group-hover:text-mission-gold" />
+              </div>
+              <div className="mt-6 h-px bg-slate-100" />
+              <ul className="mt-5 flex flex-wrap gap-2.5">
+                {(certs as string[]).map((cert) => (
+                  <li key={cert} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-mission-mist/60 px-3.5 py-2.5 text-sm font-semibold leading-5 text-mission-ink">
+                    <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-mission-gold" />
+                    {cert}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
 
     <section className="bg-white py-20 lg:py-24"><div className="mx-auto max-w-7xl px-6 lg:px-8"><div className="max-w-3xl"><p className="text-sm font-extrabold uppercase tracking-[0.18em] text-mission-navy">Our story</p><h2 className="mt-3 text-4xl font-black tracking-tight text-mission-ink sm:text-5xl">Built to make technology support more practical.</h2></div><div className="mt-12 grid gap-6 lg:grid-cols-3">{[["The problem", "In the Kokomo area, many nonprofits and growing organizations were navigating unclear technology needs, limited security knowledge, and services that strained already-tight budgets."], ["The solution", "Mission set out to provide practical managed IT and networking support that helps organizations focus their attention on the people and communities they serve."], ["Where we are now", "Our work has expanded beyond nonprofits to serve industries including manufacturing and government, with services that support today’s operations and planning for what comes next."]].map(([title, text], index) => <article key={title} className="border-l-4 border-mission-gold pl-6"><div className="text-sm font-black uppercase tracking-widest text-mission-navy">0{index + 1}</div><h3 className="mt-3 text-2xl font-extrabold text-mission-ink">{title}</h3><p className="mt-3 leading-7 text-slate-600">{text}</p></article>)}</div></div></section>
 
