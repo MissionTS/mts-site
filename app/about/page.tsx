@@ -140,12 +140,6 @@ export default function AboutPage() {
             <h2 className="mt-3 text-4xl font-black tracking-tight text-mission-ink sm:text-5xl">Experience you can build on.</h2>
             <p className="mt-5 text-lg leading-8 text-slate-600">Our team brings recognized credentials across infrastructure, wireless, cybersecurity, incident response, and enterprise networking.</p>
           </div>
-          <div className="lg:justify-self-end">
-            <span className="inline-flex items-center gap-2 rounded-full border border-mission-navy/10 bg-white/80 px-4 py-2 text-sm font-bold text-mission-navy shadow-sm">
-              <ShieldCheckIcon className="h-4 w-4 text-mission-gold" />
-              Four areas of expertise
-            </span>
-          </div>
         </div>
 
         <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
