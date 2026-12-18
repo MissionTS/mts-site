@@ -215,13 +215,13 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-px overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-200 shadow-sm sm:grid-cols-2 xl:grid-cols-4">
             {outcomes.map((outcome, index) => (
-              <article key={outcome} className="group flex min-h-40 items-start gap-4 bg-white p-6 transition-colors hover:bg-mission-mist/70 sm:p-7">
+              <article key={outcome} className="group flex min-h-40 items-start gap-4 bg-white p-6 transition-colors hover:bg-white/70 sm:p-7">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-mission-navy text-mission-gold transition-transform duration-300 group-hover:scale-105">
                   <CheckCircleIcon className="h-6 w-6" />
                 </span>
                 <div>
                   <span className="text-xs font-black uppercase tracking-[0.18em] text-mission-gold">0{index + 1}</span>
-                  <p className="mt-2 text-sm font-semibold leading-6 text-mission-ink">{outcome}</p>
+                  <p className="mt-2 text-base font-semibold leading-7 text-mission-ink">{outcome}</p>
                 </div>
               </article>
             ))}
