@@ -144,8 +144,8 @@ export default function ServicesPage() {
 
       <section className="services-hero hero-motion relative overflow-hidden bg-mission-ink text-white">
         <div className="absolute inset-0">
-          <Image src="/photos/managed-it-team.jpg" alt="Mission employees working together on business technology" fill priority sizes="100vw" className="object-cover opacity-20" />
-          <div className="absolute inset-0 bg-mission-ink/90" />
+          <Image src="/photos/managed-it-team.jpg" alt="Mission employees working together on business technology" fill priority sizes="100vw" className="object-cover opacity-40" />
+          <div className="absolute inset-0 bg-gradient-to-r from-mission-ink/85 via-mission-ink/70 to-mission-ink/75" />
           <div className="service-glow absolute left-1/2 top-0 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-mission-gold/20 blur-3xl" />
           <div className="service-glow service-glow-delay absolute right-0 top-20 h-[420px] w-[420px] rounded-full bg-mission-navy/50 blur-3xl" />
         </div>
