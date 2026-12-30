@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 const SITE_NAME = "Mission Technology Solutions";
+export const BUSINESS_ID = "https://missionts.com/#business";
 
 export function withSeoMetadata(metadata: Metadata, pathname: string): Metadata {
   const title = typeof metadata.title === "string" ? metadata.title : SITE_NAME;

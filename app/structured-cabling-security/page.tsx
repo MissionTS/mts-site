@@ -20,7 +20,11 @@ export default function StructuredCablingSecurityPage() {
     services={[
       { title: "Structured Cabling", text: "Professional copper and fiber cabling, pathways, termination, labeling, testing, certification, and clean infrastructure for modern PoE systems." },
       { title: "Network Closets & Racks", text: "Organized racks, patch panels, cable management, cleanup, documentation, and infrastructure refreshes built for current-generation switching." },
-      { title: "Camera Systems", text: "Thoughtful camera placement, installation, recording, remote viewing, and system configuration using modern cloud-managed camera platforms." },
+      {
+        title: "Camera Systems",
+        text: "Thoughtful camera placement, installation, recording, remote viewing, and system configuration using modern cloud-managed camera platforms.",
+        link: { href: "/security-camera-systems", label: "Commercial security camera installation" },
+      },
       { title: "Access Control", text: "Secure doors, readers, credentials, schedules, permissions, and manageable employee access." },
       { title: "Wireless Infrastructure", text: "Cabling and mounting for WiFi 7 access points, coverage improvements, and dependable facility-wide wireless performance." },
       { title: "Moves, Adds & Changes", text: "Efficient support for office changes, expansions, new workstations, equipment moves, and new locations." },

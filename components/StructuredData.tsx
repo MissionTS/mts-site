@@ -1,3 +1,5 @@
+import { BUSINESS_ID } from "@/lib/seo";
+
 type QuestionAnswer = { question: string; answer: string };
 type BreadcrumbItem = { name: string; path: string };
 
@@ -14,7 +16,8 @@ export function LocalBusinessJsonLd() {
   ].filter((url): url is string => Boolean(url));
   const business = {
     "@context": "https://schema.org",
-    "@type": ["ProfessionalService", "LocalBusiness"],
+    "@type": "LocalBusiness",
+    "@id": BUSINESS_ID,
     name: "Mission Technology Solutions",
     url: "https://missionts.com/",
     logo: "https://missionts.com/brand/mission-mark-blue.png",
@@ -32,7 +35,6 @@ export function LocalBusinessJsonLd() {
       "Westfield, Indiana", "Indianapolis, Indiana", "Howard County, Indiana", "Central Indiana",
     ],
     foundingDate: "2019",
-    serviceType: ["Managed IT Services", "Cybersecurity", "Business Networking", "Microsoft 365 Support", "Structured Cabling", "Physical Security"],
     founder: { "@type": "Person", name: "Westin Padgett" },
     // Add verified Schema.org OpeningHoursSpecification objects when business hours are confirmed.
     // Add verified latitude/longitude for 400 N Main St here before publishing geo.
@@ -77,8 +79,8 @@ export function ArticleJsonLd({ title, slug, published, modified }: { title: str
     headline: title,
     ...(published ? { datePublished: published } : {}),
     ...(modified ? { dateModified: modified } : {}),
-    author: { "@type": "Organization", name: "Mission Technology Solutions" },
+    author: { "@id": BUSINESS_ID },
     mainEntityOfPage: { "@type": "WebPage", "@id": `https://missionts.com/resources/${slug}` },
-    publisher: { "@type": "Organization", name: "Mission Technology Solutions", logo: { "@type": "ImageObject", url: "https://missionts.com/brand/mission-mark-blue.png" } },
+    publisher: { "@id": BUSINESS_ID },
   }} />;
 }

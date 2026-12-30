@@ -13,7 +13,7 @@ type ServicePageProps = {
   heroImage: string;
   heroImageAlt: string;
   outcomes: string[];
-  services: { title: string; text: string }[];
+  services: { title: string; text: string; link?: { href: string; label: string } }[];
   situations: { title: string; text: string }[];
   process: { step: string; title: string; text: string }[];
   faqs: { question: string; answer: string }[];
@@ -125,6 +125,11 @@ export function ServicePage({ eyebrow, title, accent, introduction, heroImage, h
                 <div className="h-1 w-12 rounded-full bg-mission-gold" />
                 <h3 className="mt-5 text-xl font-extrabold text-mission-ink">{service.title}</h3>
                 <p className="mt-3 leading-7 text-slate-600">{service.text}</p>
+                {service.link && (
+                  <Link href={service.link.href} className="mt-4 inline-flex items-center gap-2 font-bold text-mission-navy underline-offset-4 hover:underline">
+                    {service.link.label} <ArrowRightIcon className="h-4 w-4" />
+                  </Link>
+                )}
               </article>
             ))}
           </div>

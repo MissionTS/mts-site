@@ -95,7 +95,7 @@ const supportingServices = [
   {
     icon: BuildingOffice2Icon,
     title: "Strategic IT & vCIO",
-    href: "/#contact",
+    href: "/vcio",
     text: "Roadmaps, budgets, lifecycle planning, compliance conversations, vendor alignment, and plain-language executive guidance.",
   },
   {
