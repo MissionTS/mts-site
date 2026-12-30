@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { BreadcrumbJsonLd, FaqPageJsonLd } from "@/components/StructuredData";
 import { SupportStats } from "@/components/SupportStats";
+import { BUSINESS_ID } from "@/lib/seo";
 
 type ServiceItem = { title: string; text: string };
 type FAQ = { question: string; answer: string };
@@ -49,7 +50,7 @@ export function KokomoServicePage({
     name: `${service} in Kokomo, Indiana`,
     serviceType: service,
     areaServed: [{ "@type": "City", name: "Kokomo, Indiana" }, { "@type": "AdministrativeArea", name: "Howard County, Indiana" }],
-    provider: { "@type": "Organization", name: "Mission Technology Solutions", url: "https://missionts.com", telephone: "+1-765-245-8515" },
+    provider: { "@id": BUSINESS_ID },
     url: `https://missionts.com${breadcrumbPath}`,
   };
 

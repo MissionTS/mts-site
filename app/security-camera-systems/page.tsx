@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRightIcon, CheckCircleIcon, EyeIcon, LockClosedIcon, MapPinIcon, VideoCameraIcon } from "@heroicons/react/24/outline";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { BUSINESS_ID } from "@/lib/seo";
 
 const path = "/security-camera-systems";
 const title = "Commercial Security Camera Installation in Indiana | Mission";
@@ -46,10 +47,12 @@ export default function SecurityCameraSystemsPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
+      "@id": `https://missionts.com${path}#service`,
       name: "Commercial Security Camera Systems",
+      serviceType: "Commercial security camera installation",
       description,
       url: `https://missionts.com${path}`,
-      provider: { "@type": "LocalBusiness", name: "Mission Technology Solutions", url: "https://missionts.com/" },
+      provider: { "@id": BUSINESS_ID },
       areaServed: ["Kokomo, Indiana", "Peru, Indiana", "Logansport, Indiana", "Carmel, Indiana", "Westfield, Indiana", "Indianapolis, Indiana", "Central Indiana"].map((name) => ({ "@type": "AdministrativeArea", name })),
     },
     {

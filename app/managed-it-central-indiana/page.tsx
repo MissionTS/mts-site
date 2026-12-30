@@ -1,4 +1,4 @@
-import { withSeoMetadata } from "@/lib/seo";
+import { BUSINESS_ID, withSeoMetadata } from "@/lib/seo";
 import { FaqPageJsonLd } from "@/components/StructuredData";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -52,7 +52,7 @@ const schema = {
       name: "Managed IT services in Central Indiana",
       serviceType: ["Managed IT services", "IT helpdesk support", "Cybersecurity", "Microsoft 365 support", "Business networking"],
       areaServed: communities.map((name) => ({ "@type": "City", name, address: { "@type": "PostalAddress", addressRegion: "IN", addressCountry: "US" } })),
-      provider: { "@type": "Organization", name: "Mission Technology Solutions", url: "https://missionts.com", telephone: "+1-765-245-8515" },
+      provider: { "@id": BUSINESS_ID },
       url: "https://missionts.com/managed-it-central-indiana",
     },
     {

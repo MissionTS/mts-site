@@ -1,4 +1,4 @@
-import { withSeoMetadata } from "@/lib/seo";
+import { BUSINESS_ID, withSeoMetadata } from "@/lib/seo";
 import { FaqPageJsonLd } from "@/components/StructuredData";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -35,7 +35,7 @@ const faqs = [
 ];
 const schema = {
   "@context": "https://schema.org", "@graph": [
-    { "@type": "Service", "@id": "https://missionts.com/peru-in#service", name: "Business IT services in Peru, Indiana", url: "https://missionts.com/peru-in", serviceType: ["Managed IT", "Cybersecurity", "Microsoft 365 support", "Business networking"], areaServed: [{ "@type": "City", name: "Peru, Indiana" }, { "@type": "AdministrativeArea", name: "Miami County, Indiana" }], provider: { "@type": "Organization", name: "Mission Technology Solutions", url: "https://missionts.com", telephone: "+1-765-245-8515" } },
+    { "@type": "Service", "@id": "https://missionts.com/peru-in#service", name: "Business IT services in Peru, Indiana", url: "https://missionts.com/peru-in", serviceType: ["Managed IT", "Cybersecurity", "Microsoft 365 support", "Business networking"], areaServed: [{ "@type": "City", name: "Peru, Indiana" }, { "@type": "AdministrativeArea", name: "Miami County, Indiana" }], provider: { "@id": BUSINESS_ID } },
     { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://missionts.com/" }, { "@type": "ListItem", position: 2, name: "IT Services in Peru, Indiana", item: "https://missionts.com/peru-in" }] },
   ],
 };

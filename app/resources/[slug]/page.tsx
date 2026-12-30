@@ -125,9 +125,63 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   }, `/resources/${params.slug}`);
 }
 
+const resourceTopics = [
+  {
+    slugs: ["managed-it-cost-per-user", "managed-it-contract", "break-fix-vs-managed", "msp-vs-internal-it", "questions-for-an-msp"],
+    service: { href: "/managed-it", label: "Managed IT services" },
+  },
+  {
+    slugs: ["switch-msps-without-downtime", "it-onboarding-transition", "co-managed-it", "it-provider-response-and-resolution-time"],
+    service: { href: "/managed-it", label: "Managed IT services" },
+  },
+  {
+    slugs: ["more-than-helpdesk", "proactive-it", "outgrown-computer-guy", "90-day-plan", "what-is-a-vcio", "indiana-tech-grants"],
+    service: { href: "/vcio", label: "Virtual CIO and technology planning" },
+  },
+  {
+    slugs: ["managed-it-small-manufacturers", "managed-it-services-law-firms"],
+    service: { href: "/managed-it", label: "Managed IT services" },
+  },
+  {
+    slugs: ["physical-security", "physical-security-cybersecurity", "network-closet", "howard-county-internet"],
+    service: { href: "/structured-cabling-security", label: "Structured cabling and physical security" },
+  },
+  {
+    slugs: ["business-email-compromise", "what-is-phishing", "security-awareness-training", "dark-web-monitoring"],
+    service: { href: "/cybersecurity", label: "Business cybersecurity services" },
+  },
+  {
+    slugs: ["mfa-app-text-key", "unique-passwords", "passkeys", "password-managers-small-teams"],
+    service: { href: "/cybersecurity", label: "Business cybersecurity services" },
+  },
+  {
+    slugs: ["first-hour-ransomware", "indiana-breach-notification", "edr-and-mdr", "why-antivirus-isnt-enough"],
+    service: { href: "/cybersecurity", label: "Business cybersecurity services" },
+  },
+  {
+    slugs: ["cyber-insurance-questionnaires", "cyber-insurance-small-business", "security-baseline"],
+    service: { href: "/cyber-insurance-readiness-checklist", label: "Cyber insurance readiness checklist" },
+  },
+  {
+    slugs: ["backed-up-or-synced", "three-two-one-backup", "test-backup-restore", "microsoft-365-setup", "intune-business"],
+    service: { href: "/kokomo-microsoft-365", label: "Microsoft 365 support in Kokomo" },
+  },
+  {
+    slugs: ["it-support-carmel", "it-support-westfield", "it-support-noblesville"],
+    service: { href: "/managed-it-central-indiana", label: "Managed IT services in Central Indiana" },
+  },
+  {
+    slugs: ["it-support-peru", "it-support-logansport", "it-support-tipton", "it-support-lafayette"],
+    service: { href: "/managed-it-central-indiana", label: "Managed IT services in Central Indiana" },
+  },
+];
+
+const cameraGuideSlugs = ["physical-security", "physical-security-cybersecurity"];
+
 export default function ChecklistPage({ params }: { params: { slug: string } }) {
   const guide = checklists[params.slug];
   if (!guide) notFound();
+  const topic = resourceTopics.find(({ slugs }) => slugs.includes(params.slug));
   return (
     <main>
       <SiteHeader />
@@ -142,7 +196,29 @@ export default function ChecklistPage({ params }: { params: { slug: string } }) 
         </div>
       </section>
       <section className="bg-mission-mist py-16 lg:py-24">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8">{params.slug === "managed-it-services-law-firms" ? <LawOfficeManagedITArticle /> : params.slug === "managed-it-small-manufacturers" ? <ManufacturingManagedITArticle /> : <KnowledgeArticle slug={params.slug} guide={guide} />}{params.slug === "it-support-peru" && <aside className="mt-10 border-t border-slate-200 pt-6"><h2 className="text-xl font-medium text-mission-navy">Need IT support for your Peru business?</h2><p className="mt-3 leading-7 text-slate-600">Explore Mission’s managed IT, cybersecurity and onsite services for Peru and Miami County.</p><Link href="/peru-in" className="mt-4 inline-block font-medium text-mission-navy underline underline-offset-4">View IT services in Peru, Indiana</Link></aside>}</div>
+        <div className="mx-auto max-w-6xl px-6 lg:px-8">{params.slug === "managed-it-services-law-firms" ? <LawOfficeManagedITArticle /> : params.slug === "managed-it-small-manufacturers" ? <ManufacturingManagedITArticle /> : <KnowledgeArticle slug={params.slug} guide={guide} />}{params.slug === "it-support-peru" && <aside className="mt-10 border-t border-slate-200 pt-6"><h2 className="text-xl font-medium text-mission-navy">Need IT support for your Peru business?</h2><p className="mt-3 leading-7 text-slate-600">Explore Mission’s managed IT, cybersecurity and onsite services for Peru and Miami County.</p><Link href="/peru-in" className="mt-4 inline-block font-medium text-mission-navy underline underline-offset-4">View IT services in Peru, Indiana</Link></aside>}
+          {topic && (
+            <aside className="mt-10 grid gap-8 border-t border-slate-200 pt-8 sm:grid-cols-2">
+              <div>
+                <h2 className="text-xl font-bold text-mission-ink">Related guides</h2>
+                <ul className="mt-3 space-y-2">
+                  {topic.slugs.filter((slug) => slug !== params.slug).map((slug) => (
+                    <li key={slug}><Link href={`/resources/${slug}`} className="font-semibold text-mission-navy underline underline-offset-4">{checklists[slug].title}</Link></li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h2 className="text-xl font-bold text-mission-ink">Services and tools</h2>
+                <ul className="mt-3 space-y-2">
+                  <li><Link href={topic.service.href} className="font-semibold text-mission-navy underline underline-offset-4">{topic.service.label}</Link></li>
+                  {cameraGuideSlugs.includes(params.slug) && (
+                    <li><Link href="/security-camera-systems" className="font-semibold text-mission-navy underline underline-offset-4">Commercial security camera installation</Link></li>
+                  )}
+                </ul>
+              </div>
+            </aside>
+          )}
+        </div>
       </section>
       <SiteFooter />
     </main>
